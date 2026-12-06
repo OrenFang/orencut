@@ -6,3 +6,7 @@ public/
 licenses/
 visual-assets.lock.json
 .visual-import-*/
+downloads/*.zip
+workbench/node_modules/
+workbench/workspace/
+workbench/.check-*/

@@ -8,6 +8,7 @@
     "esModuleInterop": true,
     "skipLibCheck": true,
     "strict": true,
+    "allowJs": true,
     "noEmit": true
   },
   "include": [

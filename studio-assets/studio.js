@@ -157,7 +157,7 @@
     $('name').textContent = `${item.id} · ${item.title}`;
     $('category').textContent = item.group;
     $('spec').textContent = `${item.width}×${item.height} · ${item.fps} fps`;
-    $('mode').textContent = item.mode === 'counter' ? '可填写自己的标题、滚数目标和说明。' : '保留原片段，可加自己的标题。';
+    $('mode').textContent = item.mode === 'counter' ? '可填写自己的标题、滚数目标和说明。' : item.sourceFormat === 'remotion-react' ? '这里可以预览、叠加标题。下载 ZIP 可编辑 React 图表、分组文字与配色。' : '保留原片段，可加自己的标题。';
     $('placement').hidden = item.mode === 'counter';
     $('counter-field').hidden = item.mode !== 'counter';
     $('timeline').max = item.frames - 1;
@@ -171,6 +171,7 @@
     setSource(props);
     const download = $('download');
     download.href = item.downloadUrl;
+    download.textContent = item.sourceFormat === 'remotion-react' ? '下载组件 ZIP（含 React 源码）' : item.localOnly ? '下载组件 ZIP（含 Remotion）' : '下载组件 ZIP';
     download.hidden = Boolean(packed);
     $('copy-text').hidden = true;
     for (const name of ['play','timeline','export','title','position','counter','unit','caption','copy','reset']) $(name).disabled = false;
@@ -224,7 +225,8 @@
     const props = readProps();
     const lines = [
       `使用 OrenCut ${selected.id} 号组件（${selected.title}）。`,
-      `在线 Studio：${selected.studioUrl}`, `单组件 ZIP：${selected.downloadUrl}`,
+      `${selected.localOnly ? '本地 Studio' : '在线 Studio'}：${new URL(selected.studioUrl, location.href)}`,
+      `单组件 ZIP：${new URL(selected.downloadUrl, location.href)}`,
       '选一个入口。离线时解压 ZIP 后打开 index.html。',
       `设置 ${JSON.stringify(props)}，然后导出静音 MP4。`,
     ];

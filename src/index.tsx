@@ -11,8 +11,8 @@ function LibraryRoot() {
       defaultProps={{ id: clip.id }}
       fps={clip.fps}
       durationInFrames={clip.frames}
-      width={clip.portrait ? 1080 : 1920}
-      height={clip.portrait ? 1920 : 1080}
+      width={(clip.id === '51' ? clip.nativeWidth : undefined) ?? (clip.portrait ? 1080 : 1920)}
+      height={(clip.id === '51' ? clip.nativeHeight : undefined) ?? (clip.portrait ? 1920 : 1080)}
     />
   ));
 }
